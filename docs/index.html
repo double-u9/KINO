@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KINO · the private vault</title>
+<meta name="description" content="KINO is a private social vault for the movies, series, anime and music you love, with friends, a feed and privacy you control.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0b0a'/%3E%3Crect x='14' y='22' width='36' height='26' rx='3' fill='none' stroke='%23f2c46d' stroke-width='4'/%3E%3Cpath d='M14 22l8-8h28l-8 8' fill='none' stroke='%23f2c46d' stroke-width='4'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="bar">
+  <a class="mark" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="11" width="22" height="15" rx="2"/><path d="M5 11l5-5h17l-5 5"/></svg>KINO</a>
+  <nav><a href="#vault">Vault</a><a href="#privacy">Privacy</a><a href="#feed">Feed</a><a href="#run">Run</a></nav>
+  <a class="gh" href="https://github.com/double-u9/KINO">Source ↗</a>
+</header>
+
+<main>
+  <section class="opening">
+    <p class="reel">REEL 00 · OPENING TITLES</p>
+    <h1 class="title" id="title">KINO</h1>
+    <p class="tag">The private vault for what you watch and listen to.</p>
+    <p class="sub">Movies, series, anime and music on one shelf. Share favourites with friends, follow their activity, and decide exactly who gets to look.</p>
+    <div class="cta"><a class="btn amber" href="https://github.com/double-u9/KINO">See the code</a><a class="btn" href="#run">Run it locally</a></div>
+  </section>
+
+  <section class="strip" aria-label="The four shelves">
+    <div class="film" id="film">
+      <figure class="frame"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="30"/><circle cx="60" cy="45" r="6"/><circle cx="60" cy="26" r="7"/><circle cx="60" cy="64" r="7"/><circle cx="41" cy="45" r="7"/><circle cx="79" cy="45" r="7"/></svg><figcaption>MOVIES</figcaption></figure>
+      <figure class="frame"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="24" y="22" width="72" height="46" rx="5"/><path d="M48 12l12 10 12-10"/><path d="M44 78h32"/></svg><figcaption>SERIES</figcaption></figure>
+      <figure class="frame"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 12l7 22h23l-18 13 7 22-19-13-19 13 7-22-18-13h23z"/></svg><figcaption>ANIME</figcaption></figure>
+      <figure class="frame"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="32"/><circle cx="60" cy="45" r="20"/><circle cx="60" cy="45" r="4"/></svg><figcaption>MUSIC</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="vault" class="scene">
+    <p class="reel">REEL 01 · THE VAULT</p>
+    <h2>One shelf, four kinds of story.</h2>
+    <div class="grid">
+      <article><h3>Track it</h3><p>Add titles, rate them, keep notes and mark favourites. Series and anime remember which seasons you finished.</p></article>
+      <article><h3>Share it</h3><p>Friend requests, a friends list and direct messages, plus alerts so you never miss a request or a message.</p></article>
+      <article><h3>Show it</h3><p>Profiles with an avatar, a banner, stats and top favourites. Uploads are resized and converted to WebP by Sharp.</p></article>
+      <article><h3>Keep it</h3><p>Choose who sees your profile and shelf: everyone, only friends, or nobody but you.</p></article>
+    </div>
+  </section>
+
+  <section id="privacy" class="scene split">
+    <div>
+      <p class="reel">REEL 02 · WHO GETS IN</p>
+      <h2>Pick a setting. Pick a viewer.</h2>
+      <p class="sub">The server checks profile visibility before it hands over a profile or a vault. This panel replays that check.</p>
+      <div class="booth">
+        <div class="seg" role="radiogroup" aria-label="Profile visibility">
+          <button role="radio" aria-checked="true" data-vis="public">Public</button>
+          <button role="radio" aria-checked="false" data-vis="friends">Friends</button>
+          <button role="radio" aria-checked="false" data-vis="private">Private</button>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Who is looking">
+          <button role="radio" aria-checked="true" data-who="stranger">A stranger</button>
+          <button role="radio" aria-checked="false" data-who="friend">A friend</button>
+          <button role="radio" aria-checked="false" data-who="self">You</button>
+        </div>
+        <div class="screen" id="screen" aria-live="polite">
+          <div class="ok" id="okCard">
+            <div class="ava"></div>
+            <div><b>your profile</b><span>Vault, favourites and stats are visible.</span></div>
+          </div>
+          <div class="no" id="noCard"><span class="code">403</span><span id="noMsg">This profile is private.</span></div>
+        </div>
+      </div>
+    </div>
+    <figure class="shot">
+      <img src="img/privacy.webp" width="532" height="417" alt="KINO privacy settings: profile visibility set to Public, with switches for watch history, favourites, activity and friend requests" loading="lazy">
+      <figcaption>The same choice inside the app.</figcaption>
+    </figure>
+  </section>
+
+  <section id="feed" class="scene">
+    <p class="reel">REEL 03 · THE FEED</p>
+    <h2>What your friends just did.</h2>
+    <ul class="ticker" id="ticker">
+      <li><i class="c1">+</i><b>rana</b> added <em>Lanterns for Nobody</em></li>
+      <li><i class="c2">★</i><b>omar</b> rated <em>Glass Orchard</em></li>
+      <li><i class="c3">✓</i><b>lina</b> completed a season of <em>Nine Quiet Rivers</em> <span>S2</span></li>
+      <li><i class="c2">★</i><b>yusuf</b> favorited <em>The Copper Tide</em></li>
+      <li><i class="c4">＋</i><b>sara</b> became friends with <b>rana</b></li>
+      <li><i class="c5">·</i><b>adam</b> joined Kino</li>
+    </ul>
+    <p class="fine">Names and titles here are made up to show the six kinds of activity.</p>
+  </section>
+
+  <section class="scene split rev">
+    <figure class="shot"><img src="img/login.webp" width="900" height="700" alt="KINO sign-in screen: a small logo over email and password fields on a black background" loading="lazy"><figcaption>Sign in to your vault.</figcaption></figure>
+    <div>
+      <p class="reel">REEL 04 · BEHIND THE SCREEN</p>
+      <h2>Built with</h2>
+      <dl class="credits">
+        <dt>Front end</dt><dd>React 19, Vite, Tailwind CSS v4, Radix UI, Framer Motion, Zustand, React Hook Form + Zod</dd>
+        <dt>Back end</dt><dd>Node.js + TypeScript, Express 5, Prisma, Zod, Multer + Sharp</dd>
+        <dt>Data</dt><dd>SQLite in development, PostgreSQL in production</dd>
+        <dt>Sign-in</dt><dd>JWT with bcryptjs password hashing</dd>
+        <dt>Workspace</dt><dd>pnpm monorepo: api-server, kino, and an early mobile app</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="run" class="scene">
+    <p class="reel">REEL 05 · ROLL CAMERA</p>
+    <h2>Run it locally</h2>
+    <p class="sub">Needs Node.js 20+ and pnpm 9+.</p>
+<pre><code>git clone https://github.com/double-u9/KINO.git
+cd KINO
+pnpm install
+cd artifacts/api-server
+# create .env with PORT, NODE_ENV, DATABASE_URL, JWT_SECRET, CORS_ORIGIN
+pnpm dlx prisma db push
+cd ../..
+pnpm run --parallel --filter @workspace/api-server --filter @workspace/kino dev</code></pre>
+    <p class="fine">Front end at localhost:5174/kino, API at localhost:3001. For local use, <code>DATABASE_URL="file:./dev.db"</code> and <code>CORS_ORIGIN="http://localhost:5174"</code>; pick your own <code>JWT_SECRET</code>.</p>
+  </section>
+</main>
+
+<footer>
+  <p class="end">THE END</p>
+  <p>KINO by Mohammed Firas · AGPL-3.0 · <a href="https://github.com/double-u9/KINO">github.com/double-u9/KINO</a></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
