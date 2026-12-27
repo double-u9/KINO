@@ -157,3 +157,4 @@ legend{font:400 12px Mono,monospace;letter-spacing:.1em;text-transform:uppercase
 .poster .pt{overflow-wrap:normal;word-break:keep-all;hyphens:none}
 .row .poster .pt{font-size:clamp(9.5px,2.6vw,12px);left:6%;right:6%}
 @media (max-width:420px){.tabs button{padding:10px 9px 12px;font-size:21px}}
+.big{padding:.1em .04em .06em;margin:-.1em 0 -.06em -.07em}
