@@ -2,129 +2,155 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KINO · the private vault</title>
-<meta name="description" content="KINO is a private social vault for the movies, series, anime and music you love, with friends, a feed and privacy you control.">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0b0a'/%3E%3Crect x='14' y='22' width='36' height='26' rx='3' fill='none' stroke='%23f2c46d' stroke-width='4'/%3E%3Cpath d='M14 22l8-8h28l-8 8' fill='none' stroke='%23f2c46d' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KINO · the private vault for what you watch and hear</title>
+<meta name="description" content="KINO tracks your movies, series, anime and music in one private vault, with friends, an activity feed and privacy you set field by field.">
+<meta name="theme-color" content="#0b0a0c">
+<meta property="og:title" content="KINO · the private vault">
+<meta property="og:description" content="Movies, series, anime and music in one private vault. React 19, Express 5, Prisma.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.4f4f7d3a.css">
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="mark" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="11" width="22" height="15" rx="2"/><path d="M5 11l5-5h17l-5 5"/></svg>KINO</a>
-  <nav><a href="#vault">Vault</a><a href="#privacy">Privacy</a><a href="#feed">Feed</a><a href="#run">Run</a></nav>
-  <a class="gh" href="https://github.com/double-u9/KINO">Source ↗</a>
+  <a class="brand" href="#top">KINO</a>
+  <nav aria-label="Sections"><a href="#vault">Vault</a><a href="#privacy">Privacy</a><a href="#run">Run</a></nav>
 </header>
+<main id="main">
 
-<main>
-  <section class="opening">
-    <p class="reel">REEL 00 · OPENING TITLES</p>
-    <h1 class="title" id="title">KINO</h1>
-    <p class="tag">The private vault for what you watch and listen to.</p>
-    <p class="sub">Movies, series, anime and music on one shelf. Share favourites with friends, follow their activity, and decide exactly who gets to look.</p>
-    <div class="cta"><a class="btn amber" href="https://github.com/double-u9/KINO">See the code</a><a class="btn" href="#run">Run it locally</a></div>
-  </section>
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="beam" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="ticket"><span>Admit one</span><span>Row K · Seat 0</span></p>
+    <h1 id="hero-h"><span class="big">KINO</span><span class="sub">The private vault for everything you watch and hear.</span></h1>
+    <p class="lead">Movies, series, anime and music in one place. Rate them, track seasons, pick favorites, follow friends, and decide field by field who gets to see any of it.</p>
+    <p class="cta"><a class="btn amber" href="#vault">Open the vault</a><a class="btn" href="https://github.com/double-u9/KINO">Source on GitHub</a></p>
+  </div>
+  <div class="strip" aria-hidden="true"><div class="reel" id="reel"></div></div>
+</section>
 
-  <section class="strip" aria-label="The four shelves">
-    <div class="film" id="film">
-      <figure class="frame"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="30"/><circle cx="60" cy="45" r="6"/><circle cx="60" cy="26" r="7"/><circle cx="60" cy="64" r="7"/><circle cx="41" cy="45" r="7"/><circle cx="79" cy="45" r="7"/></svg><figcaption>MOVIES</figcaption></figure>
-      <figure class="frame"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="24" y="22" width="72" height="46" rx="5"/><path d="M48 12l12 10 12-10"/><path d="M44 78h32"/></svg><figcaption>SERIES</figcaption></figure>
-      <figure class="frame"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 12l7 22h23l-18 13 7 22-19-13-19 13 7-22-18-13h23z"/></svg><figcaption>ANIME</figcaption></figure>
-      <figure class="frame"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="32"/><circle cx="60" cy="45" r="20"/><circle cx="60" cy="45" r="4"/></svg><figcaption>MUSIC</figcaption></figure>
+<section class="vault" id="vault" aria-labelledby="vault-h">
+  <div class="wrap">
+    <p class="kicker">01 · The vault</p>
+    <h2 id="vault-h">Four shelves.<br><span>One collection.</span></h2>
+    <p class="lead">Every title gets a cover, a rating out of 10, notes and a favorite mark. Series and anime also keep their seasons, so you can see how far you got. Tap a shelf. Tap a heart.</p>
+    <div class="tabs" role="tablist" aria-label="Shelves">
+      <button role="tab" id="t-movie" aria-controls="shelf" aria-selected="true" data-k="movie">Movies</button>
+      <button role="tab" id="t-series" aria-controls="shelf" aria-selected="false" tabindex="-1" data-k="series">Series</button>
+      <button role="tab" id="t-anime" aria-controls="shelf" aria-selected="false" tabindex="-1" data-k="anime">Anime</button>
+      <button role="tab" id="t-music" aria-controls="shelf" aria-selected="false" tabindex="-1" data-k="music">Music</button>
     </div>
-  </section>
+    <div class="shelf" id="shelf" role="tabpanel" aria-labelledby="t-movie"><div class="card"><div style="position:relative"><div class="poster"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".65"></stop></linearGradient></defs><rect width="100" height="150" fill="#120c10"></rect><path d="M0 82.5 Q5 59.42996900851371 10 82.5 Q15 64.48912608995528 20 82.5 Q25 71.74219387827543 30 82.5 Q35 62.05251217519516 40 82.5 Q45 69.57212850501395 50 82.5 Q55 59.76378376933922 60 82.5 Q65 60.9138112843101 70 82.5 Q75 69.42625539979258 80 82.5 Q85 72.07450431379233 90 82.5 Q95 61.19400190780591 100 82.5 Q105 60.59006449398122 110 82.5 V150 H0Z" fill="#e5383b"></path><circle cx="72" cy="37.5" r="9" fill="#f7d6d0"></circle><rect width="100" height="150" fill="url(#vg)"></rect></svg><span class="pt">Salt Static</span></div><button class="heart" type="button" aria-label="Favorite Salt Static" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.6C12 6.1 13.4 5 15.4 5c3.4 0 5.6 3.4 4.2 6.7C19.5 16.4 12 21 12 21z" fill="#fff"></path></svg></button></div><div class="meta"><b>Salt Static<small>Drama</small></b><span class="rate">★ 8.4</span></div></div><div class="card" style="animation-delay:0.05s"><div style="position:relative"><div class="poster"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".65"></stop></linearGradient></defs><rect width="100" height="150" fill="#0b1f2e"></rect><rect x="31" y="33" width="18" height="18" fill="#2fd1c5" opacity="0.5402658938152091"></rect><rect x="52" y="33" width="18" height="18" fill="#e7f6f2" opacity="0.5386593081237093"></rect><rect x="73" y="33" width="18" height="18" fill="#2fd1c5" opacity="0.6490664077685524"></rect><rect x="10" y="54" width="18" height="18" fill="#2fd1c5" opacity="0.9474892888439304"></rect><rect x="31" y="54" width="18" height="18" fill="#2fd1c5" opacity="0.7093216968743697"></rect><rect x="73" y="54" width="18" height="18" fill="#2fd1c5" opacity="0.81820888436316"></rect><rect x="31" y="75" width="18" height="18" fill="#e7f6f2" opacity="0.5727497607342665"></rect><rect x="52" y="75" width="18" height="18" fill="#2fd1c5" opacity="0.5661900537396735"></rect><rect x="73" y="75" width="18" height="18" fill="#e7f6f2" opacity="0.5325551002903632"></rect><rect width="100" height="150" fill="url(#vg)"></rect></svg><span class="pt">The Ninth Lantern</span></div><button class="heart" type="button" aria-label="Favorite The Ninth Lantern" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.6C12 6.1 13.4 5 15.4 5c3.4 0 5.6 3.4 4.2 6.7C19.5 16.4 12 21 12 21z" fill="#fff"></path></svg></button></div><div class="meta"><b>The Ninth Lantern<small>Mystery</small></b><span class="rate">★ 7.9</span></div></div><div class="card" style="animation-delay:0.1s"><div style="position:relative"><div class="poster"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".65"></stop></linearGradient></defs><rect width="100" height="150" fill="#0a1530"></rect><path d="M0 82.5 Q5 71.65920316947587 10 82.5 Q15 67.22766938094406 20 82.5 Q25 66.43928552695516 30 82.5 Q35 60.07185153550089 40 82.5 Q45 58.608757163448615 50 82.5 Q55 66.3816460808188 60 82.5 Q65 71.32568032146696 70 82.5 Q75 61.709162895199455 80 82.5 Q85 66.90077961720563 90 82.5 Q95 60.4030263749431 100 82.5 Q105 66.66428366869887 110 82.5 V150 H0Z" fill="#5ea8ff"></path><circle cx="72" cy="37.5" r="9" fill="#e3efff"></circle><rect width="100" height="150" fill="url(#vg)"></rect></svg><span class="pt">Paper Harbor</span></div><button class="heart" type="button" aria-label="Favorite Paper Harbor" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.6C12 6.1 13.4 5 15.4 5c3.4 0 5.6 3.4 4.2 6.7C19.5 16.4 12 21 12 21z" fill="#fff"></path></svg></button></div><div class="meta"><b>Paper Harbor<small>Romance</small></b><span class="rate">★ 9.1</span></div></div><div class="card" style="animation-delay:0.15000000000000002s"><div style="position:relative"><div class="poster"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".65"></stop></linearGradient></defs><rect width="100" height="150" fill="#0f2216"></rect><circle cx="33.166390528514235" cy="60" r="48" fill="none" stroke="#effbe6" stroke-width="3" opacity="0.9000000000000001"></circle><circle cx="47.52561273869388" cy="60" r="40" fill="none" stroke="#7fd36a" stroke-width="3" opacity="0.8"></circle><circle cx="62.97329922810816" cy="60" r="32" fill="none" stroke="#effbe6" stroke-width="3" opacity="0.7"></circle><circle cx="52.24012681387371" cy="60" r="24" fill="none" stroke="#7fd36a" stroke-width="3" opacity="0.6000000000000001"></circle><circle cx="59.81136077540525" cy="60" r="16" fill="none" stroke="#effbe6" stroke-width="3" opacity="0.5"></circle><circle cx="69.54055223592582" cy="60" r="8" fill="none" stroke="#7fd36a" stroke-width="3" opacity="0.4"></circle><rect width="100" height="150" fill="url(#vg)"></rect></svg><span class="pt">Low Tide Hotel</span></div><button class="heart" type="button" aria-label="Favorite Low Tide Hotel" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.6C12 6.1 13.4 5 15.4 5c3.4 0 5.6 3.4 4.2 6.7C19.5 16.4 12 21 12 21z" fill="#fff"></path></svg></button></div><div class="meta"><b>Low Tide Hotel<small>Thriller</small></b><span class="rate">★ 7.2</span></div></div><div class="card" style="animation-delay:0.2s"><div style="position:relative"><div class="poster"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".65"></stop></linearGradient></defs><rect width="100" height="150" fill="#120c10"></rect><path d="M0 82.5 Q5 69.88843733043802 10 82.5 Q15 69.96621267193287 20 82.5 Q25 61.136377175634905 30 82.5 Q35 72.09119089580662 40 82.5 Q45 61.64538582188328 50 82.5 Q55 58.99950839229837 60 82.5 Q65 67.73754935862382 70 82.5 Q75 67.99207039060633 80 82.5 Q85 61.72705492061891 90 82.5 Q95 59.61205084208029 100 82.5 Q105 58.738502843416526 110 82.5 V150 H0Z" fill="#e5383b"></path><circle cx="72" cy="37.5" r="9" fill="#f7d6d0"></circle><rect width="100" height="150" fill="url(#vg)"></rect></svg><span class="pt">Glass Orchard</span></div><button class="heart" type="button" aria-label="Favorite Glass Orchard" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.6C12 6.1 13.4 5 15.4 5c3.4 0 5.6 3.4 4.2 6.7C19.5 16.4 12 21 12 21z" fill="#fff"></path></svg></button></div><div class="meta"><b>Glass Orchard<small>Sci-fi</small></b><span class="rate">★ 8.8</span></div></div></div>
+    <p class="note">Every title and cover on this page is made up for the demo. In the app, covers are your own uploads, resized and turned into WebP on the server with Sharp.</p>
+  </div>
+</section>
 
-  <section id="vault" class="scene">
-    <p class="reel">REEL 01 · THE VAULT</p>
-    <h2>One shelf, four kinds of story.</h2>
-    <div class="grid">
-      <article><h3>Track it</h3><p>Add titles, rate them, keep notes and mark favourites. Series and anime remember which seasons you finished.</p></article>
-      <article><h3>Share it</h3><p>Friend requests, a friends list and direct messages, plus alerts so you never miss a request or a message.</p></article>
-      <article><h3>Show it</h3><p>Profiles with an avatar, a banner, stats and top favourites. Uploads are resized and converted to WebP by Sharp.</p></article>
-      <article><h3>Keep it</h3><p>Choose who sees your profile and shelf: everyone, only friends, or nobody but you.</p></article>
-    </div>
-  </section>
-
-  <section id="privacy" class="scene split">
-    <div>
-      <p class="reel">REEL 02 · WHO GETS IN</p>
-      <h2>Pick a setting. Pick a viewer.</h2>
-      <p class="sub">The server checks profile visibility before it hands over a profile or a vault. This panel replays that check.</p>
-      <div class="booth">
-        <div class="seg" role="radiogroup" aria-label="Profile visibility">
-          <button role="radio" aria-checked="true" data-vis="public">Public</button>
-          <button role="radio" aria-checked="false" data-vis="friends">Friends</button>
-          <button role="radio" aria-checked="false" data-vis="private">Private</button>
-        </div>
-        <div class="seg" role="radiogroup" aria-label="Who is looking">
-          <button role="radio" aria-checked="true" data-who="stranger">A stranger</button>
-          <button role="radio" aria-checked="false" data-who="friend">A friend</button>
-          <button role="radio" aria-checked="false" data-who="self">You</button>
-        </div>
-        <div class="screen" id="screen" aria-live="polite">
-          <div class="ok" id="okCard">
-            <div class="ava"></div>
-            <div><b>Profile opens</b><span>Their vault, favourites and stats show.</span></div>
+<section class="privacy" id="privacy" aria-labelledby="priv-h">
+  <div class="wrap">
+    <p class="kicker">02 · Privacy, field by field</p>
+    <h2 id="priv-h">You choose<br><span>who sees what.</span></h2>
+    <p class="lead">These are the same five settings KINO stores for every account. Change them, then look at your profile through someone else's eyes.</p>
+    <noscript><p class="note">The preview below shows the default, public view. Turn on JavaScript to change the settings and watch the profile change.</p></noscript>
+      <div class="pv">
+      <form class="pv-set" id="pvSet" onsubmit="return false">
+        <fieldset><legend>Profile visibility</legend>
+          <div class="seg" role="radiogroup" aria-label="Profile visibility">
+            <label><input type="radio" name="vis" value="public" checked><span>Public</span></label>
+            <label><input type="radio" name="vis" value="friends"><span>Friends</span></label>
+            <label><input type="radio" name="vis" value="private"><span>Private</span></label>
           </div>
-          <div class="no" id="noCard"><span class="code">403</span><span id="noMsg">This profile is private.</span></div>
+        </fieldset>
+        <label class="sw"><input type="checkbox" name="hist" checked><span class="knob" aria-hidden="true"></span>Show watch history</label>
+        <label class="sw"><input type="checkbox" name="fav" checked><span class="knob" aria-hidden="true"></span>Show favorites</label>
+        <label class="sw"><input type="checkbox" name="act" checked><span class="knob" aria-hidden="true"></span>Show activity</label>
+        <label class="sw"><input type="checkbox" name="req" checked><span class="knob" aria-hidden="true"></span>Allow friend requests</label>
+      </form>
+      <div class="pv-view">
+        <div class="seg viewer" role="radiogroup" aria-label="View profile as">
+          <span class="seg-l">View as</span>
+          <label><input type="radio" name="as" value="friend" form="pvSet" checked><span>A friend</span></label>
+          <label><input type="radio" name="as" value="stranger" form="pvSet"><span>A stranger</span></label>
         </div>
+        <article class="profile" id="profile" aria-live="polite">
+          <div class="banner" aria-hidden="true"></div>
+          <div class="who"><div class="ava" aria-hidden="true">L</div><div><b>Layla</b><small>@layla.k · member since this spring</small></div><button type="button" class="add" id="addBtn" hidden>Add friend</button></div>
+          <div class="pbody" id="pbody"><h3>Favorites</h3><div class="row"><div class="poster"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".65"></stop></linearGradient></defs><rect width="100" height="150" fill="#140f2b"></rect><rect x="-20" y="-10" width="160" height="10" fill="#e9e2ff" opacity=".85" transform="rotate(-24 50 75)"></rect><rect x="-20" y="14" width="160" height="10" fill="#9b7bff" opacity=".85" transform="rotate(-24 50 75)"></rect><rect x="-20" y="38" width="160" height="10" fill="#e9e2ff" opacity=".85" transform="rotate(-24 50 75)"></rect><rect x="-20" y="62" width="160" height="10" fill="#9b7bff" opacity=".85" transform="rotate(-24 50 75)"></rect><rect x="-20" y="86" width="160" height="10" fill="#e9e2ff" opacity=".85" transform="rotate(-24 50 75)"></rect><rect x="-20" y="110" width="160" height="10" fill="#9b7bff" opacity=".85" transform="rotate(-24 50 75)"></rect><rect x="-20" y="134" width="160" height="10" fill="#e9e2ff" opacity=".85" transform="rotate(-24 50 75)"></rect><rect width="100" height="150" fill="url(#vg)"></rect></svg><span class="pt">Paper Harbor</span></div><div class="poster"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".65"></stop></linearGradient></defs><rect width="100" height="150" fill="#2a0f22"></rect><circle cx="50" cy="63" r="30" fill="#ff8fb1"></circle><rect x="0" y="67" width="100" height="2" fill="#2a0f22"></rect><rect x="0" y="74" width="100" height="2.6" fill="#2a0f22"></rect><rect x="0" y="81" width="100" height="3.2" fill="#2a0f22"></rect><rect x="0" y="88" width="100" height="3.8" fill="#2a0f22"></rect><rect x="0" y="95" width="100" height="4.4" fill="#2a0f22"></rect><rect x="0" y="102" width="100" height="5" fill="#2a0f22"></rect><rect width="100" height="150" fill="url(#vg)"></rect></svg><span class="pt">Kitebound</span></div><div class="poster"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".65"></stop></linearGradient></defs><rect width="100" height="150" fill="#0b1f2e"></rect><path d="M0 82.5 Q5 63.77382024995695 10 82.5 Q15 61.596941026438465 20 82.5 Q25 70.78783135129504 30 82.5 Q35 66.08152121565375 40 82.5 Q45 67.12707149266595 50 82.5 Q55 69.69057723655858 60 82.5 Q65 62.53161484004539 70 82.5 Q75 71.85061664290289 80 82.5 Q85 64.31391726891226 90 82.5 Q95 67.0075386085117 100 82.5 Q105 62.7013932560577 110 82.5 V150 H0Z" fill="#2fd1c5"></path><circle cx="72" cy="37.5" r="9" fill="#e7f6f2"></circle><rect width="100" height="150" fill="url(#vg)"></rect></svg><span class="pt">Neon Psalms</span></div><div class="poster"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".65"></stop></linearGradient></defs><rect width="100" height="150" fill="#0a1530"></rect><path d="M0 82.5 Q5 71.65920316947587 10 82.5 Q15 67.22766938094406 20 82.5 Q25 66.43928552695516 30 82.5 Q35 60.07185153550089 40 82.5 Q45 58.608757163448615 50 82.5 Q55 66.3816460808188 60 82.5 Q65 71.32568032146696 70 82.5 Q75 61.709162895199455 80 82.5 Q85 66.90077961720563 90 82.5 Q95 60.4030263749431 100 82.5 Q105 66.66428366869887 110 82.5 V150 H0Z" fill="#5ea8ff"></path><circle cx="72" cy="37.5" r="9" fill="#e3efff"></circle><rect width="100" height="150" fill="url(#vg)"></rect></svg><span class="pt">Ember Street</span></div></div><h3>Watch history</h3><ul class="hist"><li>Ember Street, season 2<span>2 days ago</span></li><li>Glass Orchard<span>last week</span></li><li>Kitebound, season 3<span>last week</span></li></ul><h3>Activity</h3><ul class="hist"><li>Rated Paper Harbor 9.1<span>yesterday</span></li></ul></div>
+        </article>
       </div>
     </div>
-    <figure class="shot">
-      <img src="img/privacy.webp" width="532" height="417" alt="KINO privacy settings: profile visibility set to Public, with switches for watch history, favourites, activity and friend requests" loading="lazy">
-      <figcaption>The same choice inside the app.</figcaption>
-    </figure>
-  </section>
+  </div>
+</section>
 
-  <section id="feed" class="scene">
-    <p class="reel">REEL 03 · THE FEED</p>
-    <h2>What your friends just did.</h2>
-    <ul class="ticker" id="ticker">
-      <li><i class="c1">+</i><b>rana</b> added <em>Lanterns for Nobody</em></li>
-      <li><i class="c2">★</i><b>omar</b> rated <em>Glass Orchard</em></li>
-      <li><i class="c3">✓</i><b>lina</b> completed a season of <em>Nine Quiet Rivers</em> <span>S2</span></li>
-      <li><i class="c2">★</i><b>yusuf</b> favorited <em>The Copper Tide</em></li>
-      <li><i class="c4">＋</i><b>sara</b> became friends with <b>rana</b></li>
-      <li><i class="c5">·</i><b>adam</b> joined Kino</li>
-    </ul>
-    <p class="fine">Names and titles here are made up to show the six kinds of activity.</p>
-  </section>
-
-  <section class="scene split rev">
-    <figure class="shot"><img src="img/login.webp" width="900" height="700" alt="KINO sign-in screen: a small logo over email and password fields on a black background" loading="lazy"><figcaption>Sign in to your vault.</figcaption></figure>
-    <div>
-      <p class="reel">REEL 04 · BEHIND THE SCREEN</p>
-      <h2>Built with</h2>
-      <dl class="credits">
-        <dt>Front end</dt><dd>React 19, Vite, Tailwind CSS v4, Radix UI, Framer Motion, Zustand, React Hook Form + Zod</dd>
-        <dt>Back end</dt><dd>Node.js + TypeScript, Express 5, Prisma, Zod, Multer + Sharp</dd>
-        <dt>Data</dt><dd>SQLite in development, PostgreSQL in production</dd>
-        <dt>Sign-in</dt><dd>JWT with bcryptjs password hashing</dd>
-        <dt>Workspace</dt><dd>pnpm monorepo: api-server, kino, and an early mobile app</dd>
-      </dl>
+<section class="feed" aria-labelledby="feed-h">
+  <div class="wrap">
+    <p class="kicker">03 · With friends</p>
+    <h2 id="feed-h">Your friends,<br><span>as they happen.</span></h2>
+    <div class="feed-grid">
+      <ul class="events" id="events" aria-label="Sample activity feed"><li><span class="dot" style="background:#ffb547">O</span><p><b>Omar</b> added Moonfern to Anime<small>added_media</small></p></li><li><span class="dot" style="background:#2fd1c5">N</span><p><b>Noor</b> is now friends with Rana<small>friended</small></p></li><li><span class="dot" style="background:#e5383b">S</span><p><b>Sami</b> joined KINO<small>joined</small></p></li><li><span class="dot" style="background:#9b7bff">R</span><p><b>Rana</b> finished season 3 of Northbound<small>completed_season</small></p></li><li><span class="dot" style="background:#7fd36a">H</span><p><b>Huda</b> favorited Neon Psalms<small>favorited</small></p></li><li><span class="dot" style="background:#ff8fb1">A</span><p><b>Ali</b> rated Salt Static 8.4<small>rated</small></p></li></ul>
+      <div class="feed-txt">
+        <p class="lead">Friend requests that can be accepted or declined, blocking, one-to-one chat, alerts, and a feed of what friends add, rate, favorite and finish. The feed only shows what each friend allows.</p>
+        <ul class="facts">
+          <li><b>6</b>kinds of feed events</li>
+          <li><b>3</b>request states: pending, accepted, declined</li>
+          <li><b>1</b>vault per account, kept private by default settings you control</li>
+        </ul>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="run" class="scene">
-    <p class="reel">REEL 05 · ROLL CAMERA</p>
-    <h2>Run it locally</h2>
-    <p class="sub">Needs Node.js 20+ and pnpm 9+.</p>
-<pre><code>git clone https://github.com/double-u9/KINO.git
-cd KINO
-pnpm install
-cd artifacts/api-server
-# create .env with PORT, NODE_ENV, DATABASE_URL, JWT_SECRET, CORS_ORIGIN
-pnpm dlx prisma db push
-cd ../..
-pnpm run --parallel --filter @workspace/api-server --filter @workspace/kino dev</code></pre>
-    <p class="fine">Front end at localhost:5174/kino, API at localhost:3001. For local use, <code>DATABASE_URL="file:./dev.db"</code> and <code>CORS_ORIGIN="http://localhost:5174"</code>; pick your own <code>JWT_SECRET</code>.</p>
-  </section>
+<section class="stack" aria-labelledby="stack-h">
+  <div class="wrap">
+    <p class="kicker">04 · Built with</p>
+    <h2 id="stack-h">The credits.</h2>
+    <div class="credits">
+      <div><h3>Front end</h3><dl>
+        <div><dt>Framework</dt><dd>React 19 + Vite</dd></div>
+        <div><dt>Styling</dt><dd>Tailwind CSS v4</dd></div>
+        <div><dt>Components</dt><dd>Radix UI</dd></div>
+        <div><dt>Motion</dt><dd>Framer Motion</dd></div>
+        <div><dt>State</dt><dd>Zustand</dd></div>
+        <div><dt>Forms</dt><dd>React Hook Form + Zod</dd></div>
+      </dl></div>
+      <div><h3>Back end</h3><dl>
+        <div><dt>Server</dt><dd>Express 5, TypeScript</dd></div>
+        <div><dt>Database</dt><dd>Prisma · SQLite in dev, PostgreSQL in production</dd></div>
+        <div><dt>Sign-in</dt><dd>JWT, passwords hashed with bcrypt</dd></div>
+        <div><dt>Images</dt><dd>Multer + Sharp, resized to WebP</dd></div>
+        <div><dt>Validation</dt><dd>Zod</dd></div>
+        <div><dt>Workspace</dt><dd>pnpm monorepo</dd></div>
+      </dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="run" id="run" aria-labelledby="run-h">
+  <div class="wrap">
+    <p class="kicker">05 · Run it</p>
+    <h2 id="run-h">Lights down.<br><span>Five steps.</span></h2>
+    <p class="lead">You need Node.js 20 or newer and pnpm 9 or newer.</p>
+    <ol class="steps">
+      <li><p>Clone</p><pre><code>git clone https://github.com/double-u9/KINO.git
+cd KINO</code></pre></li>
+      <li><p>Install</p><pre><code>pnpm install</code></pre></li>
+      <li><p>Make the server's .env from the example, then set your own JWT secret in it</p><pre><code>cd artifacts/api-server
+cp .env.example .env</code></pre></li>
+      <li><p>Create the database (SQLite for local work)</p><pre><code>pnpm dlx prisma db push</code></pre></li>
+      <li><p>From the root, start both apps</p><pre><code>pnpm run --parallel --filter @workspace/api-server --filter @workspace/kino dev</code></pre></li>
+    </ol>
+    <p class="lead small">The app opens at localhost:5174/kino and the API listens on localhost:3001.</p>
+    <p class="cta"><a class="btn amber" href="https://github.com/double-u9/KINO">Source on GitHub</a><a class="btn" href="https://double-u9.github.io/double-u9/">More by Mohammed Firas</a></p>
+  </div>
+</section>
 </main>
-
-<footer>
-  <p class="end">THE END</p>
-  <p>KINO by Mohammed Firas · AGPL-3.0 · <a href="https://github.com/double-u9/KINO">github.com/double-u9/KINO</a></p>
+<footer class="foot">
+  <p>KINO by Mohammed Firas, AGPL-3.0. Titles, names and covers on this page are invented for the demo.</p>
+  <p>Fonts: Anton, Manrope and JetBrains Mono, SIL OFL.</p>
 </footer>
-<script src="script.js"></script>
+<script src="site.86729d6f.js" defer></script>
 </body>
 </html>
